@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2B Connect — Premium Business Directory</title>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Configuration matching the React App -->
+  <script>
+    tailwind.config = {
+      darkMode: ["class"],
+      theme: {
+        extend: {
+          colors: {
+            border: "hsl(var(--border))",
+            input: "hsl(var(--input))",
+            ring: "hsl(var(--ring))",
+            background: "hsl(var(--background))",
+            foreground: "hsl(var(--foreground))",
+            primary: {
+              DEFAULT: "hsl(var(--primary))",
+              foreground: "hsl(var(--primary-foreground))",
+            },
+            secondary: {
+              DEFAULT: "hsl(var(--secondary))",
+              foreground: "hsl(var(--secondary-foreground))",
+            },
+            destructive: {
+              DEFAULT: "hsl(var(--destructive))",
+              foreground: "hsl(var(--destructive-foreground))",
+            },
+            muted: {
+              DEFAULT: "hsl(var(--muted))",
+              foreground: "hsl(var(--muted-foreground))",
+            },
+            accent: {
+              DEFAULT: "hsl(var(--accent))",
+              foreground: "hsl(var(--accent-foreground))",
+            },
+            popover: {
+              DEFAULT: "hsl(var(--popover))",
+              foreground: "hsl(var(--popover-foreground))",
+            },
+            card: {
+              DEFAULT: "hsl(var(--card))",
+              foreground: "hsl(var(--card-foreground))",
+            },
+          },
+          borderRadius: {
+            lg: "var(--radius)",
+            md: "calc(var(--radius) - 2px)",
+            sm: "calc(var(--radius) - 4px)",
+          }
+        }
+      }
+    }
+  </script>
+ 
+  <!-- Custom CSS Variables matching the React App -->
+  <style>
+    :root {
+      --background: 210 40% 98%;
+      --foreground: 222.2 84% 4.9%;
+      --card: 0 0% 100%;
+      --card-foreground: 222.2 84% 4.9%;
+      --popover: 0 0% 100%;
+      --popover-foreground: 222.2 84% 4.9%;
+      --primary: 221 39% 11%;
+      --primary-foreground: 210 40% 98%;
+      --secondary: 214 32% 91%;
+      --secondary-foreground: 222.2 47.4% 11.2%;
+      --muted: 214 32% 91%;
+      --muted-foreground: 215.4 16.3% 46.9%;
+      --accent: 142 71% 45%;
+      --accent-foreground: 0 0% 100%;
+      --destructive: 0 84.2% 60.2%;
+      --destructive-foreground: 210 40% 98%;
+      --border: 214.3 31.8% 91.4%;
+      --input: 214.3 31.8% 91.4%;
+      --ring: 221 39% 11%;
+      --radius: 0.5rem;
+    }
+ 
+    body {
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+ 
+    /* Custom Input & Button Styles to match Shadcn UI */
+    .shadcn-input {
+      display: flex;
+      height: 2.5rem;
+      width: 100%;
+      border-radius: calc(var(--radius) - 2px);
+      border: 1px solid hsl(var(--input));
+      background-color: transparent;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+    }
+    .shadcn-input:focus-visible {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 1px hsl(var(--ring));
+    }
+    .shadcn-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1;
+      color: hsl(var(--foreground));
+    }
+    .shadcn-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      border-radius: calc(var(--radius) - 2px);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+      height: 2.5rem;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    .shadcn-button:focus-visible {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 1px hsl(var(--ring));
+    }
+    .shadcn-button-lg {
+      height: 2.75rem;
+      padding-left: 2rem;
+      padding-right: 2rem;
+      border-radius: calc(var(--radius) - 2px);
+    }
+  </style>
+</head>
+<body>
+ 
+  <div class="min-h-screen bg-background font-sans">
+    
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-primary pt-20 pb-32 text-primary-foreground">
+      <!-- Abstract Background Pattern -->
+      <div class="absolute inset-0 opacity-10">
+        <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M0 40L40 0H20L0 20M40 40V20L20 40" fill="none" stroke="currentColor" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+        </svg>
+      </div>
+ 
+      <div class="container relative mx-auto px-4">
+        <div class="grid gap-12 lg:grid-cols-2 lg:gap-8 items-center">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-accent mb-6 border border-white/20">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 fill-accent"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>#1 B2B Directory Network</span>
+            </div>
+            <h1 class="mb-6 text-5xl font-extrabold tracking-tight lg:text-6xl xl:text-7xl">
+              Get Your Business In Front of <span class="text-accent">10,000+</span> Daily Buyers.
+            </h1>
+            <p class="mb-8 text-lg text-primary-foreground/80 lg:text-xl leading-relaxed">
+              Join the premium network where serious B2B decisions are made. Improve your SEO, capture high-intent leads, and grow your revenue predictably.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <button onclick="document.getElementById('listing-form').scrollIntoView({ behavior: 'smooth' })" class="shadcn-button shadcn-button-lg bg-accent text-accent-foreground hover:bg-accent/90 h-14 px-8 text-lg">
+                List Your Business Now
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 h-5 w-5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <div class="flex items-center gap-4 text-sm text-primary-foreground/70 px-4 mt-4 sm:mt-0">
+                <div class="flex -space-x-2">
+                  <div class="h-8 w-8 rounded-full border-2 border-primary bg-muted flex items-center justify-center overflow-hidden"><img src="https://i.pravatar.cc/100?img=11" alt="User" /></div>
+                  <div class="h-8 w-8 rounded-full border-2 border-primary bg-muted flex items-center justify-center overflow-hidden"><img src="https://i.pravatar.cc/100?img=12" alt="User" /></div>
+                  <div class="h-8 w-8 rounded-full border-2 border-primary bg-muted flex items-center justify-center overflow-hidden"><img src="https://i.pravatar.cc/100?img=13" alt="User" /></div>
+                  <div class="h-8 w-8 rounded-full border-2 border-primary bg-muted flex items-center justify-center overflow-hidden"><img src="https://i.pravatar.cc/100?img=14" alt="User" /></div>
+                </div>
+                <span>Join 5,000+ companies</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="relative mx-auto w-full max-w-lg lg:max-w-none mt-10 lg:mt-0">
+            <div class="relative rounded-2xl bg-white/5 p-2 ring-1 ring-white/10 backdrop-blur-sm">
+              <img 
+                src="https://vibe.filesafe.space/1774723110888288860/assets/05df751c-8d67-440c-ba2a-cbaf66222457.png" 
+                alt="B2B Dashboard Analytics" 
+                class="rounded-xl shadow-2xl w-full"
+              />
+              
+              <!-- Floating Stats Badge -->
+              <div class="absolute -bottom-6 -left-6 rounded-xl bg-white p-4 shadow-xl ring-1 ring-black/5 flex items-center gap-4">
+                <div class="flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                </div>
+                <div>
+                  <p class="text-sm font-medium text-muted-foreground">Average ROI</p>
+                  <p class="text-2xl font-bold text-primary">+342%</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- Logo Strip -->
+    <section class="border-b bg-white py-10">
+      <div class="container mx-auto px-4">
+        <p class="text-center text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-8">
+          Trusted by fast-growing B2B companies worldwide
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-50 grayscale">
+          <div class="text-2xl font-bold font-serif">AcmeCorp</div>
+          <div class="text-2xl font-bold tracking-tighter">GlobalTech</div>
+          <div class="text-2xl font-bold italic">Nexus Systems</div>
+          <div class="text-2xl font-bold uppercase tracking-widest">Vertex</div>
+          <div class="text-2xl font-bold">Quantum</div>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- Features / Why List -->
+    <section id="features" class="py-24 bg-secondary/30">
+      <div class="container mx-auto px-4">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2 class="text-3xl font-bold text-primary md:text-4xl mb-4">Why List Your Business With Us?</h2>
+          <p class="text-lg text-muted-foreground">Stop waiting for inbound leads. Put your business exactly where your buyers are already searching.</p>
+        </div>
+ 
+        <div class="grid md:grid-cols-3 gap-8">
+          
+          <div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-border/50 hover:shadow-md transition-shadow">
+            <div class="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/5 text-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h3 class="mb-3 text-xl font-bold text-primary">Dominate Search Results</h3>
+            <p class="text-muted-foreground leading-relaxed">Our high domain authority means your profile ranks instantly for your critical industry keywords.</p>
+          </div>
+ 
+          <div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-border/50 hover:shadow-md transition-shadow">
+            <div class="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/5 text-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 class="mb-3 text-xl font-bold text-primary">High-Intent Traffic</h3>
+            <p class="text-muted-foreground leading-relaxed">Get discovered by decision-makers who are actively researching solutions in your category.</p>
+          </div>
+ 
+          <div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-border/50 hover:shadow-md transition-shadow">
+            <div class="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/5 text-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </div>
+            <h3 class="mb-3 text-xl font-bold text-primary">Build Trust & Authority</h3>
+            <p class="text-muted-foreground leading-relaxed">Verified reviews and premium badges show prospects you are a reliable, vetted partner.</p>
+          </div>
+ 
+        </div>
+      </div>
+    </section>
+ 
+    <!-- Testimonial Section -->
+    <section id="testimonials" class="py-24 bg-white overflow-hidden">
+      <div class="container mx-auto px-4">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <div class="relative">
+            <div class="relative rounded-2xl overflow-hidden aspect-square lg:aspect-[4/3]">
+              <img 
+                src="https://vibe.filesafe.space/1774723110888288860/assets/88166b29-6a81-43f7-b44c-5f93a2891326.png" 
+                alt="Professional B2B Team" 
+                class="object-cover w-full h-full"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent mix-blend-multiply"></div>
+              
+              <div class="absolute bottom-0 left-0 p-8 text-white">
+                <div class="flex gap-1 mb-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <blockquote class="text-xl font-medium leading-snug mb-4">
+                  "Since listing on B2B Connect, our inbound enterprise leads have increased by 40%. The quality of conversations we're having is fundamentally different."
+                </blockquote>
+                <div>
+                  <p class="font-bold">Sarah Jenkins</p>
+                  <p class="text-white/80 text-sm">VP of Sales, TechFlow Solutions</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <h2 class="text-3xl font-bold text-primary md:text-4xl mb-6">Join the top 1% of B2B service providers.</h2>
+            <p class="text-lg text-muted-foreground mb-8">
+              The best buyers don't search Google aimlessly. They use trusted directories to shortlist vendors. If you aren't here, you're losing deals to competitors who are.
+            </p>
+            
+            <ul class="space-y-4 mb-8">
+              <li class="flex items-center gap-3 text-primary font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent shrink-0"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>Verified buyer reviews build instant credibility</span>
+              </li>
+              <li class="flex items-center gap-3 text-primary font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent shrink-0"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>Direct messaging straight to your sales inbox</span>
+              </li>
+              <li class="flex items-center gap-3 text-primary font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent shrink-0"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>Detailed analytics on profile views and clicks</span>
+              </li>
+              <li class="flex items-center gap-3 text-primary font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-accent shrink-0"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>SEO-optimized business profile page</span>
+              </li>
+            </ul>
+            
+            <button onclick="document.getElementById('listing-form').scrollIntoView({ behavior: 'smooth' })" class="shadcn-button shadcn-button-lg bg-primary text-primary-foreground hover:bg-primary/90">
+              Start Your Listing Application
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- Lead Capture Form Section -->
+    <section id="listing-form" class="py-24 bg-primary text-primary-foreground relative">
+      <div class="absolute inset-0 opacity-5">
+         <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid-pattern-dark" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M0 40L40 0H20L0 20M40 40V20L20 40" fill="none" stroke="currentColor" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid-pattern-dark)" />
+        </svg>
+      </div>
+      
+      <div class="container mx-auto px-4 relative">
+        <div class="max-w-4xl mx-auto bg-white text-foreground rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+          
+          <!-- Form Left Side - Info -->
+          <div class="bg-secondary p-8 md:p-12 md:w-2/5 flex flex-col justify-between border-r border-border">
+            <div>
+              <h3 class="text-2xl font-bold text-primary mb-4">Claim Your Free Listing</h3>
+              <p class="text-muted-foreground mb-8">
+                Fill out the form to create your basic profile. Our team will verify your details within 24 hours.
+              </p>
+              
+              <div class="space-y-6">
+                <div class="flex gap-4">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-primary">1. Submit Details</h4>
+                    <p class="text-sm text-muted-foreground">Provide your core business info.</p>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-primary">2. Verification</h4>
+                    <p class="text-sm text-muted-foreground">We verify your business identity.</p>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/20 text-accent">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-primary">3. Get Leads</h4>
+                    <p class="text-sm text-muted-foreground">Your profile goes live to buyers.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+ 
+          <!-- Form Right Side - Inputs -->
+          <div class="p-8 md:p-12 md:w-3/5">
+            <form id="lead-form" class="space-y-6">
+              
+              <div id="success-message" class="hidden bg-green-50 border border-green-200 text-green-800 rounded-lg p-4 mb-6">
+                <h4 class="font-bold">Listing Request Received!</h4>
+                <p class="text-sm">Our team will review your details and contact you shortly.</p>
+              </div>
+ 
+              <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-2">
+                  <label for="firstName" class="shadcn-label">First Name *</label>
+                  <input id="firstName" name="firstName" required placeholder="John" class="shadcn-input" />
+                </div>
+                <div class="space-y-2">
+                  <label for="lastName" class="shadcn-label">Last Name *</label>
+                  <input id="lastName" name="lastName" required placeholder="Doe" class="shadcn-input" />
+                </div>
+              </div>
+              
+              <div class="space-y-2">
+                <label for="email" class="shadcn-label">Work Email *</label>
+                <input id="email" name="email" type="email" required placeholder="john@company.com" class="shadcn-input" />
+              </div>
+ 
+              <div class="space-y-2">
+                <label for="phone" class="shadcn-label">Phone Number</label>
+                <input id="phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" class="shadcn-input" />
+              </div>
+ 
+              <div class="space-y-2">
+                <label for="companyName" class="shadcn-label">Company Name *</label>
+                <input id="companyName" name="companyName" required placeholder="Acme Corp" class="shadcn-input" />
+              </div>
+ 
+              <div class="space-y-2">
+                <label for="industry" class="shadcn-label">Industry / Category *</label>
+                <select id="industry" name="industry" required class="shadcn-input text-muted-foreground">
+                  <option value="" disabled selected>Select your industry</option>
+                  <option value="software">Software & IT</option>
+                  <option value="marketing">Marketing & Advertising</option>
+                  <option value="finance">Financial Services</option>
+                  <option value="manufacturing">Manufacturing</option>
+                  <option value="consulting">Business Consulting</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+ 
+              <button type="submit" id="submit-btn" class="shadcn-button w-full bg-accent text-accent-foreground hover:bg-accent/90 h-12 text-lg mt-4">
+                Submit Listing Request
+              </button>
+              <p class="text-xs text-center text-muted-foreground mt-4">
+                By submitting, you agree to our Terms of Service and Privacy Policy.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+  </div>
+ 
+  <script>
+    document.getElementById('lead-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const successMsg = document.getElementById('success-message');
+      
+      // Visual loading state
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+      
+      // Simulate API call
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = 'Submit Listing Request';
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        
+        // Show success message
+        successMsg.classList.remove('hidden');
+        
+        // Reset form
+        e.target.reset();
+        
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          successMsg.classList.add('hidden');
+        }, 5000);
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
